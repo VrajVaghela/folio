@@ -9,7 +9,7 @@ const buttonVariants = cva(
     variants: {
       variant: {
         default: "bg-ink text-sheet hover:bg-plate",
-        stamp: "bg-stamp text-sheet hover:brightness-95",
+        stamp: "bg-stamp text-white hover:brightness-95",
         outline: "border border-ink bg-transparent text-ink hover:bg-sheet",
         ghost: "text-ink hover:bg-sheet",
       },
