@@ -1,0 +1,110 @@
+@import "tailwindcss";
+
+:root {
+  --paper: #d7e0e6;
+  --sheet: #f3f6f8;
+  --ink: #1c2833;
+  --plate: #3d5a6c;
+  --rule: #b4c2cb;
+  --stamp: #c4452d;
+  --shadow: 0 1px 0 rgba(28, 40, 51, 0.06), 0 12px 28px -18px rgba(28, 40, 51, 0.45);
+  --radius-control: 4px;
+  --radius-sheet: 8px;
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-sheet: var(--sheet);
+  --color-ink: var(--ink);
+  --color-plate: var(--plate);
+  --color-rule: var(--rule);
+  --color-stamp: var(--stamp);
+  --font-sans: var(--font-sans);
+  --font-display: var(--font-display);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans), "Source Sans 3", sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--stamp) 28%, white);
+  color: var(--ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--stamp);
+  outline-offset: 2px;
+}
+
+a {
+  color: inherit;
+}
+
+.font-display {
+  font-family: var(--font-display), Fraunces, serif;
+}
+
+.sheet {
+  background: var(--sheet);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-sheet);
+  box-shadow: var(--shadow);
+}
+
+.rule {
+  height: 1px;
+  background: var(--ink);
+  opacity: 0.18;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@keyframes set-line {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes ink-proof {
+  from {
+    opacity: 0.35;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.motion-set-line {
+  animation: set-line 420ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.motion-ink-proof {
+  animation: ink-proof 280ms ease-out both;
+}

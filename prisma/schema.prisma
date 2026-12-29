@@ -1,0 +1,95 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id             String         @id
+  email          String         @unique
+  name           String
+  plan           String         @default("free")
+  activeOrgId    String?
+  createdAt      DateTime       @default(now())
+  updatedAt      DateTime       @updatedAt
+  memberships    Membership[]
+  projects       Project[]
+  versions       ProjectVersion[]
+  usageEvents    UsageEvent[]
+}
+
+model Organization {
+  id          String       @id
+  name        String
+  slug        String       @unique
+  createdAt   DateTime     @default(now())
+  memberships Membership[]
+  projects    Project[]
+}
+
+model Membership {
+  id             String       @id @default(cuid())
+  userId         String
+  organizationId String
+  role           String       @default("member")
+  user           User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  organization   Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, organizationId])
+}
+
+model Project {
+  id             String           @id @default(cuid())
+  title          String
+  prompt         String
+  html           String
+  publishedHtml  String?
+  slug           String?          @unique
+  published      Boolean          @default(false)
+  templateId     String?
+  ownerId        String
+  organizationId String?
+  createdAt      DateTime         @default(now())
+  updatedAt      DateTime         @updatedAt
+  owner          User             @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+  organization   Organization?    @relation(fields: [organizationId], references: [id], onDelete: SetNull)
+  versions       ProjectVersion[]
+  usageEvents    UsageEvent[]
+}
+
+model ProjectVersion {
+  id        String   @id @default(cuid())
+  projectId String
+  html      String
+  prompt    String
+  createdBy String
+  createdAt DateTime @default(now())
+  project   Project  @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  author    User     @relation(fields: [createdBy], references: [id], onDelete: Cascade)
+}
+
+model UsageEvent {
+  id                String   @id @default(cuid())
+  userId            String
+  projectId         String?
+  kind              String
+  model             String
+  promptTokens      Int
+  completionTokens  Int
+  costMicros        Int
+  createdAt         DateTime @default(now())
+  user              User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  project           Project? @relation(fields: [projectId], references: [id], onDelete: SetNull)
+}
+
+model AnalyticsEvent {
+  id         String   @id @default(cuid())
+  name       String
+  distinctId String
+  properties String
+  simulated  Boolean  @default(false)
+  createdAt  DateTime @default(now())
+}
