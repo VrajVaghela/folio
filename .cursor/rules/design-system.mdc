@@ -1,0 +1,32 @@
+---
+description: Folio Pressroom design system. Apply on every UI change.
+globs: **/*.{tsx,ts,css,md}
+alwaysApply: true
+---
+
+# Folio Pressroom
+
+Read `DESIGN.md` before changing UI.
+
+## Tokens
+
+Use CSS variables only: `--paper`, `--sheet`, `--ink`, `--plate`, `--rule`, `--stamp`. Stamp is the single accent.
+
+## Type
+
+- Headlines: Fraunces (`--font-display`)
+- UI and body: Source Sans 3 (`--font-sans`)
+- Never Inter, Roboto, Open Sans, Lato, Arial, system-ui, or Space Grotesk
+
+## Layout
+
+- 8px spacing scale
+- Radius 4px controls, 8px sheets, 0 on the preview frame
+- Shadows must be offset and ink-tinted, never a soft grey puff
+
+## Copy and structure
+
+- No ALL-CAPS eyebrows, no lorem ipsum, no three identical icon cards
+- No purple gradients, no cream-and-terracotta, no near-black + acid green
+- Loading, empty, and error states are required
+- Honor `prefers-reduced-motion`
